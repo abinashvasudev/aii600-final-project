@@ -21,3 +21,10 @@ data/*
 *.onnx
 wandb/
 mlruns/
+
+# Track the data-verification manifest, but keep raw data excluded.
+!data/sha256.json
+
+# Local backup and optional fresh downloads.
+AI600Project_Backup.zip
+data_download/

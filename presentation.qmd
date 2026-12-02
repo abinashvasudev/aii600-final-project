@@ -1,5 +1,8 @@
 ---
-title: "Project title"
+title: "Does VIX Improve Volatility Forecasts?"
+subtitle: "Forecast accuracy versus portfolio risk control"
+author: "Abinash Vasudevan | AII 600"
+date: "2026-12-02"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +14,67 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+**Use the trailing-volatility baseline for the 10% risk-control objective.**
+
+- Allocate between SPY and cash; no borrowing or short selling.
+- SPY weight = minimum of 100% and 10% / forecast volatility.
+- Rebalance every five sessions at the next open; costs: 5 bps per dollar traded.
+- Adding VIX did not improve allocation outcomes over historical-feature Model A.
+
+::: {.notes}
+The decision is about maintaining a chosen risk level, not predicting market direction.
+Start with a hypothetical $10,000. The simple baseline best matched our target and
+had the lowest measured drawdown. It did not maximize return or utility.
+:::
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+**Better forecasts did not deliver better decisions.**
+
+| Final test, 2023–2025 | Baseline | Model A | Model B + VIX |
+|---|---:|---:|---:|
+| Forecast MAE (pp) | 5.540 | 4.442 | **4.399** |
+| Final wealth | $15,215.94 | **$15,885.82** | $15,747.04 |
+| Realized volatility | **10.518%** | 11.723% | 11.729% |
+
+747 forecast dates; 150 holding periods; all settings frozen before testing.
+
+::: {.notes}
+Models were trained on 2010–2019 and developed on 2020–2022 without random splitting.
+VIX reduced MAE by about one percent versus Model A, a small difference whose
+statistical significance we have not established. Its portfolio earned less.
+:::
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+**The 10% target does not prevent substantial losses.**
+
+- Baseline maximum observed drawdown: **12.539%**.
+- Equivalent to **$1,253.90 per $10,000 of peak wealth** at that drawdown rate.
+- Baseline realized volatility: **10.518%**, above target.
+- Opening-price valuations omit intraday losses; future risk is not bounded here.
+
+::: {.notes}
+Drawdown is measured relative to the preceding portfolio peak, not starting capital.
+The dollar number is a normalized interpretation of the observed drawdown rate,
+not the literal dollar drawdown of our evolving account or a future loss limit.
+Other limitations include one ETF, a shifted forecast/trading window, adjusted-open
+approximations, and prediction intervals whose coverage changes across periods.
+:::
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+**The extra VIX information showed no positive allocation value over Model A.**
+
+- Approximately **1% lower forecast MAE**.
+- **$138.78 less final wealth** per $10,000 initially invested.
+- About **$29.59 less annual certainty-equivalent value** per $10,000 at risk aversion 3.
+- No positive incremental model fee is supported by this sample.
+
+::: {.notes}
+Certainty-equivalent value is annualized mean net return minus a variance penalty,
+not realized profit. It is a secondary score; Model A and buy-and-hold have higher
+utility than the baseline in this test but take more risk. We did not estimate a
+perfect-information upper bound. Better information is valuable only if it improves
+the decision for the chosen purpose, and these findings need not hold in all periods.
+:::

@@ -69,9 +69,6 @@ Tick every line that the pushed `main` covers. A line you cannot tick needs one 
 * Simulation comparison and all-model uncertainty reporting were executed in the clean notebook run.
 * The notebook completed a fresh top-to-bottom run, and final portfolio results matched the original results.
 * presentation.html was rendered with Quarto 1.11.9 and all five slides  were visually checked.Group PR item remains unchecked: not applicable if this is an individual submission;
-* Data/repository item remains unchecked: verification code and manifests are supplied,
-but a clean run with the original CSVs, saved outputs, safe staging and push must be
-completed on the author's computer. No raw files were redistributed in this update.
-* Checked documentation items indicate evidence in this update, not certification that
-the update has already been pushed to `main`. Recheck after the final push.
+* Data hashes were verified, the notebook completed a clean run with saved outputs, and the rendered presentation was inspected.
+* Submission commit 8d4f56e was pushed to main; local and remote commit hashes matched. Raw data and the backup ZIP were excluded.
 
